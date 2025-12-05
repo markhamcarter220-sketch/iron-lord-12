@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: better-bets-api
+    env: node
+    runtime: node
+    region: ohio
+    plan: free
+    rootDir: backend
+    autoDeploy: true
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGO_URI
+        sync: false
+      - key: ODDS_API_KEY
+        sync: false
+      - key: CORS_ORIGIN
+        value: https://better-bets.vercel.app
+    healthCheckPath: /health
